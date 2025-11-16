@@ -14,7 +14,7 @@ function ProfileHeader() {
 
   const fileInputRef = useRef(null);
 
-  // 
+  // according to yt
 
   const handleImageUpload = (e) => {
     const file = e.target.files[0]
@@ -30,6 +30,25 @@ function ProfileHeader() {
     };
   };
    
+  // according to chatgpt
+
+//   const handleImageUpload = async (e) => {
+//   const file = e.target.files[0];
+//   if (!file) return;
+
+//   // show preview immediately
+//   setSelectedImg(URL.createObjectURL(file));
+
+//   const formData = new FormData();
+//   formData.append("profilePic", file);
+
+//   try {
+//     await updateProfile(formData); // store function will use axios with multipart/form-data
+//   } catch (error) {
+//     console.error(error);
+//   }
+// };
+
 
 
 

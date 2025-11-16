@@ -7,6 +7,8 @@ export const useAuthStore = create((set) => ({
   isCheckingAuth: true,
   isSigningUp: false,
   isLoggingIn: false,
+  socket: null,
+  onlineUsers: [],
 
   checkAuth: async () => {
     try {
@@ -59,9 +61,11 @@ export const useAuthStore = create((set) => ({
     }
   },
 
-  updateProfie: async (data) => {
+  updateProfile: async (data) => {
     try {
-      const res = await axiosInstance.put("/auth/update-profile", data);
+      const res = await axiosInstance.put("/auth/update-profile", data 
+        
+      );
       set({authUser: res.data});
       toast.success("Profile updated successfully");
     } catch (error) {

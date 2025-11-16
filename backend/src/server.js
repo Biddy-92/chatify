@@ -13,7 +13,14 @@ const __dirname = path.resolve();
 
 const PORT = ENV.PORT || 3000;
 
-app.use(express.json()); // req.body
+// ➡️PayloadTooLargeError: request entity too large সমস্যা সমাধানের জন্য পরিবর্তন
+// 50MB পর্যন্ত JSON ডেটা গ্রহণ করার জন্য limit সেট করা হলো
+app.use(express.json({ limit: '50mb' })); // req.body
+
+// ➡️URL-encoded payloads-এর জন্যও limit বাড়ানো হলো, যদিও ইমেজের জন্য JSON বেশি প্রযোজ্য
+app.use(express.urlencoded({ limit: '50mb', extended: true }));
+
+
 app.use(cors({
   origin: ENV.CLIENT_URL,
   credentials: true,

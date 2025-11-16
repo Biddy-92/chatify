@@ -103,6 +103,8 @@ export const logout = (_, res) => {
   res.status(200).json({ message: "Logged out successfully" });
 };
 
+
+// according to yt
 export const updateProfile = async (req, res) => {
   try {
     const { profilePic } = req.body;
@@ -124,4 +126,46 @@ export const updateProfile = async (req, res) => {
     res.status(500).json({ message: "Internal server error" });
   }
 };
+
+
+
+// according to chatgpt
+
+// export const updateProfile = async (req, res) => {
+//   try {
+//     console.log("REQ.FILE:", req.file); // <-- check if file is received
+
+//     if (!req.file) return res.status(400).json({ message: "Profile pic required" });
+
+//     const uploadResult = await new Promise((resolve, reject) => {
+//       const stream = cloudinary.uploader.upload_stream(
+//         { folder: "chatify" },
+//         (error, result) => {
+//           if (error) {
+//             console.log("Cloudinary upload error:", error);
+//             reject(error);
+//           } else {
+//             console.log("Cloudinary upload result:", result); // <-- check result
+//             resolve(result);
+//           }
+//         }
+//       );
+//       stream.end(req.file.buffer);
+//     });
+
+//     const updatedUser = await User.findByIdAndUpdate(
+//       req.user._id,
+//       { profilePic: uploadResult.secure_url },
+//       { new: true }
+//     );
+
+//     console.log("Updated User profilePic:", updatedUser.profilePic); // DB save check
+//     res.status(200).json(updatedUser);
+
+//   } catch (error) {
+//     console.log("UpdateProfile error:", error);
+//     res.status(500).json({ message: "Internal server error" });
+//   }
+// };
+
 
