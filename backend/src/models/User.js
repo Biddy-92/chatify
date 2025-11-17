@@ -13,12 +13,12 @@ const userSchema = new mongoose.Schema(
         },
         password: {
             type: String,
-            requied: true,
+            required: true,
             minlength: 6,
         },
         profilePic: {
             type: String,
-            defualt: "",
+            default: "",
         },
     },
     {
